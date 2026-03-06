@@ -31,13 +31,13 @@ export type Vendor = {
 
 export type VendorListItem = {
   vendor: Vendor;
-  services: any[];
+  services: Record<string, unknown>[];
 };
 
 export type VendorListResponse = {
   success: boolean;
   data: {
-    address: any;
+    address: Record<string, unknown>;
     vendors: VendorListItem[];
     page: number;
     limit: number;
@@ -53,6 +53,7 @@ export type VendorListResponse = {
  */
 export async function onboardVendor(payload: OnboardVendorPayload) {
   const res = await api.post("/api/grooming/vendors", payload);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return res.data as any;
 }
 

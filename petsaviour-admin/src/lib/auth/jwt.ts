@@ -1,4 +1,4 @@
-export function decodeJwtPayload(token: string): any | null {
+export function decodeJwtPayload(token: string): Record<string, unknown> | null {
   try {
     const part = token.split(".")[1];
     if (!part) return null;

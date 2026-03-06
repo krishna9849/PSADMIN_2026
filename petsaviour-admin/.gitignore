@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Custom / Temp Files
+*.pdf
+api-docs.md
+extract.js
+extract.py

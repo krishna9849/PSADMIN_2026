@@ -43,12 +43,13 @@ export function ChangePasswordCard({ title = "Change Password" }: Props) {
         newPassword,
       });
 
-      toast.success(res?.data?.message || "Password updated 🐾");
+      toast.success(res?.data?.message || "Password updated successfully.");
       setOldPassword("");
       setNewPassword("");
       setConfirmPassword("");
-    } catch (err: any) {
-      toast.error(err?.response?.data?.message || "Failed to update password");
+    } catch (err: unknown) {
+      const error = err as { response?: { data?: { message?: string } } };
+      toast.error(error?.response?.data?.message || "Failed to update password");
     } finally {
       setLoading(false);
     }
@@ -60,11 +61,10 @@ export function ChangePasswordCard({ title = "Change Password" }: Props) {
         <div>
           <h1 className="text-xl font-extrabold tracking-tight">{title}</h1>
           <p className="ps-muted mt-1 text-sm">
-            Update your password. You’ll stay logged in unless your backend
-            invalidates the token.
+            Update your account password to secure your profile.
           </p>
         </div>
-        <span className="ps-badge">Security 🔒</span>
+        <span className="ps-badge">Security</span>
       </div>
 
       <form onSubmit={onSubmit} className="mt-6 grid gap-4 max-w-lg">
@@ -129,11 +129,6 @@ export function ChangePasswordCard({ title = "Change Password" }: Props) {
           >
             Clear
           </button>
-        </div>
-
-        <div className="ps-muted text-xs">
-          Tip: If the backend returns a validation error, copy that message and
-          send it to me — we’ll adjust the request body fields.
         </div>
       </form>
     </div>

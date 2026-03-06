@@ -17,17 +17,17 @@ export default function VendorChangePasswordPage() {
     e.preventDefault();
 
     if (!oldPassword.trim() || !newPassword.trim()) {
-      toast.error("Please enter current and new password 😿");
+      toast.error("Please enter current and new password.");
       return;
     }
 
     if (newPassword.length < 6) {
-      toast.error("New password must be at least 6 characters 😿");
+      toast.error("New password must be at least 6 characters.");
       return;
     }
 
     if (newPassword !== confirm) {
-      toast.error("New password and confirm password do not match 😿");
+      toast.error("New password and confirm password do not match.");
       return;
     }
 
@@ -39,12 +39,13 @@ export default function VendorChangePasswordPage() {
         newPassword,
       });
 
-      toast.success(res?.data?.message || "Password updated 🐾");
+      toast.success(res?.data?.message || "Password updated successfully.");
       setOldPassword("");
       setNewPassword("");
       setConfirm("");
-    } catch (err: any) {
-      toast.error(err?.response?.data?.message || "Failed to update password 😿");
+    } catch (err: unknown) {
+      const error = err as { response?: { data?: { message?: string } } };
+      toast.error(error?.response?.data?.message || "Failed to update password.");
     } finally {
       setLoading(false);
     }
@@ -56,7 +57,7 @@ export default function VendorChangePasswordPage() {
         <div className="ps-card p-6">
           <h2 className="text-lg font-extrabold tracking-tight">Change Password</h2>
           <p className="ps-muted mt-2 text-sm">
-            Update your password securely. (Authorization header is auto-attached.)
+            Update your password securely.
           </p>
 
           <form onSubmit={onSubmit} className="mt-6 grid max-w-lg gap-4">
@@ -116,8 +117,7 @@ export default function VendorChangePasswordPage() {
             </div>
 
             <p className="ps-muted text-xs">
-              If the backend expects different field names, copy the exact error message and send it
-              to me — we’ll adjust instantly.
+              Ensure your new password meets the security requirements.
             </p>
           </form>
         </div>

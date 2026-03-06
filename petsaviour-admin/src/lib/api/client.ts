@@ -75,6 +75,7 @@ api.interceptors.response.use(
       }
 
       // If enabled, try refresh once and retry the original request
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const originalRequest: any = error.config;
       if (originalRequest?._retry) {
         clearAndRedirectToLogin();
@@ -110,7 +111,7 @@ api.interceptors.response.use(
         originalRequest.headers.Authorization = `Bearer ${newToken}`;
 
         return api(originalRequest);
-      } catch (e) {
+      } catch {
         clearAndRedirectToLogin();
         return Promise.reject(error);
       }

@@ -6,7 +6,8 @@ import { PanelShell } from "../../../components/layout/PanelShell";
 import { toast } from "../../../lib/ui/toast";
 import { onboardVendor, listVendorsByAddress, type Vendor } from "../../../features/admin/vendors/vendors.api";
 
-function safeLower(v: any) {
+function safeLower(v: unknown) {
+  if (typeof v !== "string") return "";
   return String(v ?? "").toLowerCase();
 }
 
@@ -54,8 +55,9 @@ export default function AdminVendorsPage() {
       setTotal(resp.data.total ?? list.length);
       setTotalPages(resp.data.totalPages ?? 1);
       setHasNext(Boolean(resp.data.hasNext));
-    } catch (err: any) {
-      toast.error(err?.response?.data?.message || err?.message || "Failed to load vendors");
+    } catch (err: unknown) {
+      const error = err as { response?: { data?: { message?: string } } | undefined; message?: string };
+      toast.error(error?.response?.data?.message || error?.message || "Failed to load vendors");
     } finally {
       setLoading(false);
     }
@@ -118,8 +120,9 @@ export default function AdminVendorsPage() {
 
       // refresh first page
       await load(1, limit);
-    } catch (err: any) {
-      toast.error(err?.response?.data?.message || err?.message || "Onboard vendor failed");
+    } catch (err: unknown) {
+      const error = err as { response?: { data?: { message?: string } } | undefined; message?: string };
+      toast.error(error?.response?.data?.message || error?.message || "Onboard vendor failed");
     } finally {
       setLoading(false);
     }

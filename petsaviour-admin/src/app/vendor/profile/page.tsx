@@ -79,8 +79,9 @@ export default function VendorProfilePage() {
         },
         status: mapApprovalStatus(v?.approvals?.meta?.status),
       });
-    } catch (err: any) {
-      toast.error(err?.response?.data?.message || "Failed to load vendor profile");
+    } catch (err: unknown) {
+      const error = err as { response?: { data?: { message?: string } } };
+      toast.error(error?.response?.data?.message || "Failed to load vendor profile");
     } finally {
       setLoading(false);
     }
@@ -99,14 +100,14 @@ export default function VendorProfilePage() {
   function discardDraft() {
     setDraft(null);
     setEditing(false);
-    toast.success("Draft discarded 🐾");
+    toast.success("Draft discarded successfully.");
   }
 
   async function saveDraft() {
     if (!draft) return;
     // Profile update is NOT part of this step. We only keep draft locally.
     setProfile((p) => ({ ...p, draft }));
-    toast.success("Draft saved 🐾");
+    toast.success("Draft saved successfully.");
   }
 
   async function submitForApproval() {
@@ -116,9 +117,9 @@ export default function VendorProfilePage() {
 
   const statusBadge = () => {
     if (profile.status === "pending")
-      return <span className="ps-badge">Pending 🐾</span>;
+      return <span className="ps-badge">Pending Approval</span>;
     if (profile.status === "approved")
-      return <span className="ps-badge">Approved ✅</span>;
+      return <span className="ps-badge">Approved</span>;
     if (profile.status === "rejected")
       return (
         <span
@@ -129,7 +130,7 @@ export default function VendorProfilePage() {
             borderColor: "hsl(var(--destructive) / 0.35)",
           }}
         >
-          Rejected 😿
+          Rejected
         </span>
       );
     return <span className="ps-badge">Live</span>;
@@ -149,14 +150,15 @@ export default function VendorProfilePage() {
 
       const dbg = res?.debugOtp || res?.otp;
       if (dbg) {
-        toast.success(`OTP sent 🐾 (debug: ${dbg})`);
+        toast.success(`OTP sent successfully (debug: ${dbg})`);
       } else {
-        toast.success("OTP sent 🐾");
+        toast.success("OTP sent successfully");
       }
 
       setOtpSent(true);
-    } catch (err: any) {
-      toast.error(err?.response?.data?.message || "Failed to send OTP");
+    } catch (err: unknown) {
+      const error = err as { response?: { data?: { message?: string } } };
+      toast.error(error?.response?.data?.message || "Failed to send OTP");
     } finally {
       setSendingOtp(false);
     }
@@ -178,15 +180,16 @@ export default function VendorProfilePage() {
     setVerifyingOtp(true);
     try {
       await VendorAPI.verifyPhoneOtp(vendorId, phoneNumber, otp.trim());
-      toast.success("Phone verified ✅");
+      toast.success("Phone verified successfully.");
 
       // Reset OTP UI and refresh vendor flags
       setOtp("");
       setOtpSent(false);
 
       await loadVendor();
-    } catch (err: any) {
-      toast.error(err?.response?.data?.message || "Invalid OTP");
+    } catch (err: unknown) {
+      const error = err as { response?: { data?: { message?: string } } };
+      toast.error(error?.response?.data?.message || "Invalid OTP");
     } finally {
       setVerifyingOtp(false);
     }
@@ -237,7 +240,7 @@ export default function VendorProfilePage() {
 
               <div className="flex flex-wrap gap-2">
                 <span className="ps-badge">
-                  Email: {emailVerified ? "✅ Verified" : "❌ Not Verified"}
+                  Email: {emailVerified ? "Verified" : "Not Verified"}
                 </span>
                 <span
                   className="ps-badge"
@@ -251,7 +254,7 @@ export default function VendorProfilePage() {
                         }
                   }
                 >
-                  Phone: {phoneVerified ? "✅ Verified" : "❌ Not Verified"}
+                  Phone: {phoneVerified ? "Verified" : "Not Verified"}
                 </span>
               </div>
             </div>
@@ -313,8 +316,8 @@ export default function VendorProfilePage() {
             )}
 
             {phoneVerified && (
-              <div className="mt-4 ps-muted text-sm">
-                ✅ Phone verified. Next step we will enable profile update + approval workflow.
+              <div className="mt-4 ps-muted text-sm border border-border p-3 rounded-md bg-card">
+                Your phone number is successfully verified. You can now update your profile information and submit it for administrative approval.
               </div>
             )}
           </div>
@@ -391,7 +394,7 @@ export default function VendorProfilePage() {
           {/* Info */}
           <div className="mt-6 ps-card p-4">
             <p className="ps-muted text-sm">
-              🐾 Phone verification is mandatory. Next step we’ll wire profile update + approvals.
+              Note: Phone verification is required before any profile updates can be submitted for approval.
             </p>
           </div>
         </div>
